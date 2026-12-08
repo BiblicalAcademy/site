@@ -22,7 +22,7 @@
     />
     <link rel="preconnect" href="https://sabedoriadigital.space" crossorigin />
     <link rel="preconnect" href="https://i.imgur.com" crossorigin />
-    <link rel="dns-prefetch" href="https://connect.facebook.net" />
+    <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
     <link
       rel="preload"
       as="image"
@@ -95,7 +95,8 @@
                   src="https://i.imgur.com/IhVQ7mJ.jpg"
                   alt="+5000 Ready-to-Preach Sermon Outlines cover"
                   loading="eager"
-                  decoding="async"
+                  fetchpriority="high"
+                  decoding="sync"
                   width="768"
                   height="768"
                   class="relative z-10 mx-auto w-full max-w-md drop-shadow-2xl px-0"
@@ -260,7 +261,7 @@
               <div class="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-elev transition hover:border-gold/40 hover:shadow-gold">
                 <div class="absolute right-3 top-3 z-10 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-foreground">Exclusive Bonus</div>
                 <div class="mb-4 grid aspect-square place-items-center overflow-hidden rounded-xl bg-secondary">
-                  <img src="https://i.imgur.com/WcDCu7m.jpg" alt="Bulletproof Memory Guide" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition group-hover:scale-105" />
+                  <img src="https://i.imgur.com/WcDCu7m.jpg" alt="Bulletproof Memory Guide" loading="eager" decoding="async" class="h-full w-full object-cover object-top transition group-hover:scale-105" />
                 </div>
                 <h3 class="text-lg font-bold text-foreground">Bonus 1 — Bulletproof Memory Guide</h3>
                 <p class="mt-2 text-sm text-muted-foreground">Memorize sermons and Bible verses with greater ease.</p>
@@ -269,7 +270,7 @@
               <div class="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-elev transition hover:border-gold/40 hover:shadow-gold">
                 <div class="absolute right-3 top-3 z-10 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-foreground">Exclusive Bonus</div>
                 <div class="mb-4 grid aspect-square place-items-center overflow-hidden rounded-xl bg-secondary">
-                  <img src="https://i.imgur.com/UIqt7Eu.jpg" alt="How to Preach on Any Topic" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition group-hover:scale-105" />
+                  <img src="https://i.imgur.com/UIqt7Eu.jpg" alt="How to Preach on Any Topic" loading="eager" decoding="async" class="h-full w-full object-cover object-top transition group-hover:scale-105" />
                 </div>
                 <h3 class="text-lg font-bold text-foreground">Bonus 2 — How to Preach on Any Topic</h3>
                 <p class="mt-2 text-sm text-muted-foreground">A step-by-step method to prepare an effective message on any theme.</p>
@@ -278,7 +279,7 @@
               <div class="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-elev transition hover:border-gold/40 hover:shadow-gold">
                 <div class="absolute right-3 top-3 z-10 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-foreground">Exclusive Bonus</div>
                 <div class="mb-4 grid aspect-square place-items-center overflow-hidden rounded-xl bg-secondary">
-                  <img src="https://i.imgur.com/Pgj1a7u.jpg" alt="E-book: The Effective Preacher" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition group-hover:scale-105" />
+                  <img src="https://i.imgur.com/Pgj1a7u.jpg" alt="E-book: The Effective Preacher" loading="eager" decoding="async" class="h-full w-full object-cover object-top transition group-hover:scale-105" />
                 </div>
                 <h3 class="text-lg font-bold text-foreground">Bonus 3 — E-book: The Effective Preacher</h3>
                 <p class="mt-2 text-sm text-muted-foreground">Strengthen your communication, clarity, and impact when preaching.</p>
@@ -440,8 +441,8 @@
           <p class="mt-2">Digital product. Access delivered by email after payment confirmation.</p>
           <p class="mt-2">
             Support:
-            <a href="mailto:suporte@sabedoriadigital.space" class="text-gold hover:underline">
-              suporte@sabedoriadigital.space
+            <a href="mailto:levymacambaco20@gmail.com" class="text-gold hover:underline">
+              levymacambaco20@gmail.com
             </a>
           </p>
           <p class="mt-4">© <span id="copyright-year"></span> All rights reserved.</p>
@@ -715,7 +716,7 @@
               var img = document.createElement("img");
               img.src = TOPIC_SLIDES[(slideIndex + offset) % totalSlides];
               img.alt = "Topic " + (slideIndex + offset + 1);
-              img.loading = "lazy";
+              img.loading = slideIndex === 0 ? "eager" : "lazy";
               img.decoding = "async";
               img.className = "aspect-[4/5] w-full object-cover";
               card.appendChild(img);
